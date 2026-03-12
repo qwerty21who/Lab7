@@ -1,9 +1,12 @@
 package AircraftInfo;
 
+import Enums.FlightStatus;
 import Schedules.CustomSchedule;
 import Schedules.WeeklySchedule;
 
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 public class Flight {
@@ -52,7 +55,14 @@ public class Flight {
         return instances;
     }
 
+    public void setInstances(List<FlightInstance> instances) {
+        this.instances = instances;
+    }
+
     public boolean cancel() {
+        for (FlightInstance instance : instances) {
+            instance.cancel();
+        }
         return true;
     }
 
@@ -92,5 +102,41 @@ public class Flight {
 
     public List<CustomSchedule> getCustomSchedules() {
         return customSchedules;
+    }
+
+    public List<FlightInstance> getFlightInstances() {
+        return instances;
+    }
+
+    public List<FlightInstance> findInstancesByDate(Date date) {
+        List<FlightInstance> result = new ArrayList<>();
+        if (date == null) {
+            return result;
+        }
+
+        Calendar expected = Calendar.getInstance();
+        expected.setTime(date);
+
+        for (FlightInstance instance : instances) {
+            if (instance.getDepartureTime() == null) {
+                continue;
+            }
+
+            Calendar actual = Calendar.getInstance();
+            actual.setTime(instance.getDepartureTime());
+
+            if (expected.get(Calendar.YEAR) == actual.get(Calendar.YEAR)
+                    && expected.get(Calendar.DAY_OF_YEAR) == actual.get(Calendar.DAY_OF_YEAR)) {
+                result.add(instance);
+            }
+        }
+
+        return result;
+    }
+
+    public void updateAllInstanceStatuses(FlightStatus status) {
+        for (FlightInstance instance : instances) {
+            instance.updateStatus(status);
+        }
     }
 }

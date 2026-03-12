@@ -4,7 +4,7 @@ import Enums.SeatClass;
 import Enums.SeatType;
 
 public class FlightSeat extends Seat {
-    private float fare;
+    private double fare;
     private String reservationNumber;
 
 
@@ -12,5 +12,11 @@ public class FlightSeat extends Seat {
         super(seatNumber, type, seatClass);
     }
 
+    public double getFare() {
+        return fare;
+    }
 
+    public void setFare(double fare) {
+        this.fare = fare;
+    }
 }

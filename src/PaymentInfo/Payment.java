@@ -23,6 +23,14 @@ public class Payment {
         return false;
     }
 
+    public boolean refundPayment() {
+        if (status == PaymentStatus.COMPLETED) {
+            status = PaymentStatus.REFUNDED;
+            return true;
+        }
+        return false;
+    }
+
     public int getPaymentID() {
         return paymentID;
     }
@@ -37,9 +45,5 @@ public class Payment {
 
     public void setStatus(PaymentStatus status) {
         this.status = status;
-    }
-    public boolean refundPayment() {
-        status = PaymentStatus.REFUNDED;
-        return true;
     }
 }

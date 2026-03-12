@@ -1,6 +1,7 @@
 package AircraftInfo;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 public class Airline {
@@ -54,5 +55,18 @@ public class Airline {
         }
 
         return result;
+    }
+
+    public List<Flight> searchFlights(Date date, Airport departure, Airport arrival) {
+        List<Flight> result = new ArrayList<>();
+        for (Flight flight : searchFlights(departure, arrival)) {
+            if (!flight.findInstancesByDate(date).isEmpty()) {
+                result.add(flight);
+            }
+        }
+        return result;
+    }
+
+    public void addFlight(Flight flight) {
     }
 }

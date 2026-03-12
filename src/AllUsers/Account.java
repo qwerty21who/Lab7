@@ -8,7 +8,11 @@ public class Account {
     private AccountStatus status;
 
     public boolean resetPassword() {
-        return false;
+        if (password == null || password.isEmpty()) {
+            return false;
+        }
+        password = "defaultPassword";
+        return true;
     }
 
     public Account(String id, String password, AccountStatus status) {

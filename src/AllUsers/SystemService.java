@@ -1,11 +1,9 @@
 package AllUsers;
 
-
 import AircraftInfo.Itinerary;
 import AircraftInfo.FlightInstance;
 import Notification.EmailNotification;
 import Notification.Notification;
-
 
 public class SystemService {
 
@@ -13,6 +11,8 @@ public class SystemService {
         if (itinerary == null) {
             return false;
         }
+
+        System.out.println("Sending itinerary notification...");
 
         Notification notification = new EmailNotification();
         return notification.send();
@@ -22,6 +22,8 @@ public class SystemService {
         if (instance == null) {
             return false;
         }
+
+        System.out.println("Sending flight status update notification...");
 
         Notification notification = new EmailNotification();
         return notification.send();

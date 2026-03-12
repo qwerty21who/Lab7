@@ -6,73 +6,89 @@ import Enums.*;
 import PaymentInfo.CreditCardTransaction;
 import PaymentInfo.Payment;
 
-public class Main {
+import java.util.Date;
+import java.util.List;
 
+public class Main {
     public static void main(String[] args) {
 
-        System.out.println("===== AIRLINE SYSTEM TEST START =====");
+        System.out.println("===== AIRLINE MANAGEMENT SYSTEM TEST =====");
 
-        // Address
-        Address address = new Address("Street 1","Tashkent","UZ","100000","Uzbekistan");
-        System.out.println("Address created.");
+        // 1. Basic setup
+        Address address = new Address("Street 1", "Tashkent", "UZ", "100000", "Uzbekistan");
 
-        // Airports
         Airport tashkent = new Airport("Tashkent Airport", address, "TAS");
         Airport dubai = new Airport("Dubai Airport", address, "DXB");
-        System.out.println("Airports created.");
 
-        // Flight
+        Airline airline = new Airline("Uzbek Airways", "HY");
+
         Flight flight = new Flight();
         flight.setFlightNumber("HY101");
         flight.setDeparture(tashkent);
         flight.setArrival(dubai);
         flight.setDurationInMinutes(180);
-        System.out.println("Flight created.");
 
-        // Flight instance
         FlightInstance instance = new FlightInstance();
+        instance.setDepartureTime(new Date());
         instance.setGate("A1");
         instance.setStatus(FlightStatus.SCHEDULED);
-        System.out.println("Flight instance created.");
 
-        // Customer
+        flight.getInstances().add(instance);
+        airline.addFlight(flight);
+
         Customer customer = new Customer("Abbos", address, "abbos@mail.com", "123456", "FF001");
-        System.out.println("Customer created.");
+        Passenger passenger = new Passenger();
+        SystemService system = new SystemService();
 
-        // Itinerary
+        // 2. Search flight
+        List<Flight> foundFlights = airline.searchFlights(tashkent, dubai);
+        System.out.println("Flights found: " + foundFlights.size());
+
+        // 3. Create itinerary
         Itinerary itinerary = new Itinerary();
         boolean itineraryCreated = customer.createItinerary(itinerary);
         System.out.println("Create itinerary: " + itineraryCreated);
 
-        // Reservation
+        // 4. Create reservation and connect it to a flight instance
         FlightReservation reservation = new FlightReservation();
-        boolean reservationMade = itinerary.makeReservation(reservation);
-        System.out.println("Create reservation: " + reservationMade);
+        reservation.setReservationNumber("R001");
+        reservation.setFlight(instance);
 
-        // Passenger
-        Passenger passenger = new Passenger();
+        boolean reservationCreated = itinerary.makeReservation(reservation);
+        System.out.println("Create reservation: " + reservationCreated);
+
+        // 5. Add passenger
         boolean passengerAdded = reservation.addPassenger(passenger);
         System.out.println("Add passenger: " + passengerAdded);
 
-        // Seat
+        // 6. Assign seat
         FlightSeat seat = new FlightSeat("12A", SeatType.REGULAR, SeatClass.ECONOMY);
+        seat.setFare(300.0);
+
         boolean seatAssigned = reservation.assignSeatToPassenger(passenger, seat);
         System.out.println("Assign seat: " + seatAssigned);
 
-        // Payment
-        Payment payment = new CreditCardTransaction(1, 300.0, PaymentStatus.PENDING, "Abbos");
-        boolean paymentDone = itinerary.mkePayment(payment);
+        // 7. Make payment
+        Payment payment = new CreditCardTransaction(1, seat.getFare(), PaymentStatus.PENDING, "Abbos");
+        boolean paymentDone = itinerary.makePayment(payment);
         System.out.println("Make payment: " + paymentDone);
+        System.out.println("Payment status: " + payment.getStatus());
 
-        // Notification
-        SystemService system = new SystemService();
+        // 8. Confirm reservation
+        boolean reservationConfirmed = reservation.confirmReservation();
+        System.out.println("Confirm reservation: " + reservationConfirmed);
+        System.out.println("Reservation status: " + reservation.getStatus());
+
+        // 9. Send itinerary notification
         boolean notificationSent = system.sendItineraryNotification(itinerary);
-        System.out.println("Send notification: " + notificationSent);
+        System.out.println("Send itinerary notification: " + notificationSent);
 
-        // Cancel itinerary
-        boolean canceled = customer.cancelItinerary(itinerary);
-        System.out.println("Cancel itinerary: " + canceled);
+        // 10. Cancel itinerary -> cancel reservation -> refund payment
+        boolean itineraryCanceled = customer.cancelItinerary(itinerary);
+        System.out.println("Cancel itinerary: " + itineraryCanceled);
+        System.out.println("Payment status after cancel: " + payment.getStatus());
+        System.out.println("Reservation status after cancel: " + reservation.getStatus());
 
-        System.out.println("===== AIRLINE SYSTEM TEST FINISHED =====");
+        System.out.println("===== TEST FINISHED =====");
     }
 }

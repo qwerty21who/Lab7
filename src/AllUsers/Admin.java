@@ -4,6 +4,7 @@ import AircraftInfo.Aircraft;
 import AircraftInfo.Airport;
 import AircraftInfo.Flight;
 import AircraftInfo.FlightInstance;
+import AircraftInfo.Itinerary;
 import Enums.Address;
 import Enums.FlightStatus;
 import Schedules.CustomSchedule;
@@ -59,7 +60,23 @@ public class Admin extends Person {
             return false;
         }
 
-        instance.setStatus(FlightStatus.CANCELLED);
+        instance.cancel();
+        return true;
+    }
+
+    public boolean cancelFlight(Flight flight, SystemService systemService) {
+        if (flight == null) {
+            return false;
+        }
+
+        flight.cancel();
+
+        if (systemService != null) {
+            for (FlightInstance instance : flight.getFlightInstances()) {
+                systemService.sendFlightStatusUpdate(instance);
+            }
+        }
+
         return true;
     }
 
@@ -84,6 +101,7 @@ public class Admin extends Person {
     public FlightInstance viewFlightInstance(FlightInstance instance) {
         return instance;
     }
+
     public boolean addWeeklySchedule(Flight flight, WeeklySchedule schedule) {
         if (flight == null) {
             return false;

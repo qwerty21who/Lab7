@@ -5,18 +5,21 @@ import java.util.List;
 
 public class Aircraft {
     private String name;
-    private String modal;   // UML says modal
+    private String model;
     private int manufacturingYear;
-    private List<Flight> flights;
+    private List<Seat> seats;
+    private List<FlightInstance> flights;
 
     public Aircraft() {
+        this.seats = new ArrayList<>();
         this.flights = new ArrayList<>();
     }
 
-    public Aircraft(String name, String modal, int manufacturingYear) {
+    public Aircraft(String name, String model, int manufacturingYear) {
         this.name = name;
-        this.modal = modal;
+        this.model = model;
         this.manufacturingYear = manufacturingYear;
+        this.seats = new ArrayList<>();
         this.flights = new ArrayList<>();
     }
 
@@ -28,12 +31,12 @@ public class Aircraft {
         this.name = name;
     }
 
-    public String getModal() {
-        return modal;
+    public String getModel() {
+        return model;
     }
 
-    public void setModal(String modal) {
-        this.modal = modal;
+    public void setModel(String model) {
+        this.model = model;
     }
 
     public int getManufacturingYear() {
@@ -44,11 +47,28 @@ public class Aircraft {
         this.manufacturingYear = manufacturingYear;
     }
 
-    public List<Flight> getFlights() {
+    public List<Seat> getSeats() {
+        return seats;
+    }
+
+    public void setSeats(List<Seat> seats) {
+        this.seats = seats;
+    }
+
+    public List<FlightInstance> getFlights() {
         return flights;
     }
 
-    public void setFlights(List<Flight> flights) {
+    public void setFlights(List<FlightInstance> flights) {
         this.flights = flights;
+    }
+
+    // Compatibility helpers for existing code that used the old field name.
+    public String getModal() {
+        return getModel();
+    }
+
+    public void setModal(String modal) {
+        setModel(modal);
     }
 }
