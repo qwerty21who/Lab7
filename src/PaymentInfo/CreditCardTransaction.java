@@ -1,3 +1,5 @@
+package PaymentInfo;
+
 import Enums.PaymentStatus;
 
 public class CreditCardTransaction extends Payment {
@@ -15,5 +17,16 @@ public class CreditCardTransaction extends Payment {
 
     public void setNameOnCard(String nameOnCard) {
         this.nameOnCard = nameOnCard;
+    }
+
+    @Override
+    public boolean makeTransaction() {
+        if (nameOnCard !=null && !nameOnCard.isEmpty() && getAmount()>0){
+
+            setStatus(PaymentStatus.COMPLETED);
+            return true;
+        }
+        setStatus(PaymentStatus.FILLED);
+        return false;
     }
 }

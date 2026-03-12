@@ -1,4 +1,6 @@
-import Enums.Adress;
+package AircraftInfo;
+
+import Enums.Address;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -6,13 +8,13 @@ import java.util.ArrayList;
 public class Airport {
 
     private String name;
-    private Adress address;
+    private Address address;
     private String code;
 
-    // association: Airport ↔ Flight
+    // association: AircraftInfo.Airport ↔ AircraftInfo.Flight
     private List<Flight> flights;
 
-    public Airport(String name, Adress address, String code) {
+    public Airport(String name, Address address, String code) {
         this.name = name;
         this.address = address;
         this.code = code;
@@ -31,7 +33,7 @@ public class Airport {
         return name;
     }
 
-    public Adress getAddress() {
+    public Address getAddress() {
         return address;
     }
 
@@ -43,7 +45,7 @@ public class Airport {
         this.name = name;
     }
 
-    public void setAddress(Adress address) {
+    public void setAddress(Address address) {
         this.address = address;
     }
 

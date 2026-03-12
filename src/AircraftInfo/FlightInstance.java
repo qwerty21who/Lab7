@@ -1,3 +1,5 @@
+package AircraftInfo;
+
 import Enums.FlightStatus;
 
 import java.sql.Time;
@@ -11,6 +13,10 @@ public class FlightInstance {
         this.departureTime = departureTime;
         this.gate = gate;
         this.status = status;
+    }
+
+    public FlightInstance() {
+
     }
 
     public Time getDepartureTime() {

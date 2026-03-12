@@ -1,3 +1,5 @@
+package AircraftInfo;
+
 import Enums.SeatClass;
 import Enums.SeatType;
 

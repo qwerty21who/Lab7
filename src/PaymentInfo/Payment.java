@@ -1,10 +1,12 @@
+package PaymentInfo;
+
 import Enums.PaymentStatus;
 
 public class Payment {
 
     private int paymentID;
     private double amount;
-     PaymentStatus status;
+    private PaymentStatus status;
 
     public Payment(int paymentID, double amount, PaymentStatus status) {
         this.paymentID = paymentID;
@@ -13,7 +15,12 @@ public class Payment {
     }
 
     public boolean makeTransaction() {
-        return true;
+        if (amount > 0) {
+            status = PaymentStatus.COMPLETED;
+            return true;
+        }
+        status = PaymentStatus.FILLED;
+        return false;
     }
 
     public int getPaymentID() {
@@ -30,5 +37,9 @@ public class Payment {
 
     public void setStatus(PaymentStatus status) {
         this.status = status;
+    }
+    public boolean refundPayment() {
+        status = PaymentStatus.REFUNDED;
+        return true;
     }
 }

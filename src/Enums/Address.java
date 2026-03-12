@@ -1,6 +1,6 @@
 package Enums;
 
-public class Adress {
+
     public class Address {
         private String streetAddress;
         private String city;
@@ -56,4 +56,3 @@ public class Adress {
             this.country = country;
         }
     }
-}

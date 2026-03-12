@@ -1,3 +1,5 @@
+package Schedules;
+
 import java.sql.Time;
 
 public class WeeklySchedule {

@@ -10,5 +10,6 @@ public enum PaymentStatus {
     ABANDONED,
     SETTLING,
     SETTLED,
+    FAILED,
     REFUNDED
 }

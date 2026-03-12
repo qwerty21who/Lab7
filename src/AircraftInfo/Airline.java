@@ -1,3 +1,5 @@
+package AircraftInfo;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,5 +40,19 @@ public class Airline {
 
     public void setFlights(List<Flight> flights) {
         this.flights = flights;
+    }
+
+    public List<Flight> searchFlights(Airport departure, Airport arrival) {
+        List<Flight> result = new ArrayList<>();
+
+        for (Flight flight : flights) {
+            if (flight.getDeparture() != null && flight.getArrival() != null
+                    && flight.getDeparture().equals(departure)
+                    && flight.getArrival().equals(arrival)) {
+                result.add(flight);
+            }
+        }
+
+        return result;
     }
 }

@@ -1,0 +1,29 @@
+package AllUsers;
+
+
+import AircraftInfo.Itinerary;
+import AircraftInfo.FlightInstance;
+import Notification.EmailNotification;
+import Notification.Notification;
+
+
+public class SystemService {
+
+    public boolean sendItineraryNotification(Itinerary itinerary) {
+        if (itinerary == null) {
+            return false;
+        }
+
+        Notification notification = new EmailNotification();
+        return notification.send();
+    }
+
+    public boolean sendFlightStatusUpdate(FlightInstance instance) {
+        if (instance == null) {
+            return false;
+        }
+
+        Notification notification = new EmailNotification();
+        return notification.send();
+    }
+}
